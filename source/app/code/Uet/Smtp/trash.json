@@ -1,0 +1,64 @@
+{
+    "events": [
+        {
+            "email": "resocoj661@scarden.com",
+            "date": "2024-10-14T08:14:09.000+02:00",
+            "subject": "Welcome to Main Website Store",
+            "messageId": "<202410140614.19406862518@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.20",
+            "from": "ms_yn9ghj@me2uet.io.vn"
+        },
+        {
+            "email": "resocoj661@scarden.com",
+            "date": "2024-10-14T08:14:05.000+02:00",
+            "subject": "Newsletter subscription success",
+            "messageId": "<202410140614.38529378002@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.21",
+            "from": "ms_yn9ghj@me2uet.io.vn"
+        },
+        {
+            "email": "pamiwi6390@rowplant.com",
+            "date": "2024-10-14T08:04:21.000+02:00",
+            "subject": "Welcome to Main Website Store",
+            "messageId": "<202410140604.38697272017@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.20",
+            "from": "owner@me2uet.io.vn"
+        },
+        {
+            "email": "pamiwi6390@rowplant.com",
+            "date": "2024-10-14T08:04:17.000+02:00",
+            "subject": "Newsletter subscription success",
+            "messageId": "<202410140604.25281948917@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.21",
+            "from": "owner@me2uet.io.vn"
+        },
+        {
+            "email": "sayiniw821@rowplant.com",
+            "date": "2024-10-14T07:59:28.000+02:00",
+            "subject": "Welcome to Main Website Store",
+            "messageId": "<202410140559.48186469721@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.20",
+            "from": "ms_yn9ghj@me2uet.io.vn"
+        },
+        {
+            "email": "sayiniw821@rowplant.com",
+            "date": "2024-10-14T07:59:23.000+02:00",
+            "subject": "Newsletter subscription success",
+            "messageId": "<202410140559.89670727304@smtp-relay.sendinblue.com>",
+            "event": "delivered",
+            "tag": "",
+            "ip": "77.32.148.21",
+            "from": "ms_yn9ghj@me2uet.io.vn"
+        }
+    ]
+}

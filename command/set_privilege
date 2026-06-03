@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+command/exec_root chown -R app:app /var/www/html
+command/exec_root find magento/var magento/generated magento/vendor magento/pub/static magento/pub/media magento/app/etc -type f -exec chmod g+w {} +
+command/exec_root find magento/var magento/generated magento/vendor magento/pub/static magento/pub/media magento/app/etc -type d -exec chmod g+ws {} +
+command/exec_root chown -R :www-data .
+command/exec_root chmod u+x magento/bin/magento

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# Set variables for context name and server information
+CONTEXT_NAME="remote-context"
+SERVER_IP="103.75.186.168"
+CERT_DIR="../certs"
+PORT=49047
+
+if docker context ls --quiet | grep -q "^$CONTEXT_NAME$"; then
+    echo "Context exists: $CONTEXT_NAME"
+    docker context use $CONTEXT_NAME
+else
+    echo "Context $CONTEXT_NAME does not exist. Creating new one"
+    docker context create $CONTEXT_NAME \
+  	--docker "host=tcp://$SERVER_IP:$PORT,ca=$CERT_DIR/ca.pem,cert=$CERT_DIR/client-cert.pem,key=$CERT_DIR/client-key.pem" \
+  	--description "Docker context with TLS for remote server"
+
+    docker context use $CONTEXT_NAME
+fi
+
+# Optionally, start a new shell (this is not necessary for the context to work)
+exec bash
+

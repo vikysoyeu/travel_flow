@@ -1,0 +1,10 @@
+vendor/
+generated/
+pub/static/
+var/
+app/etc/env.php
+
+docker/mysql/data/
+
+*.sql
+*.log

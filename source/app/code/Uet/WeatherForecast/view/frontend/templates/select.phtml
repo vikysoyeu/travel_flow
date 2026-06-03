@@ -1,0 +1,81 @@
+<div class="country-city-form">
+    <!-- Country Field -->
+    <div class="field">
+        <label for="country" class="label"><span>Country</span></label>
+        <div class="custom-select">
+            <select id="country" name="country_id" class="select">
+                <?php foreach ($block->getCountries() as $country): ?>
+                    <option value="<?= $country['value'] ?>"><?= $country['label'] ?></option>
+                <?php endforeach; ?>
+            </select>
+            <div class="custom-options"></div>
+        </div>
+    </div>
+
+    <!-- City Field -->
+    <div class="field">
+        <label for="city" class="label"><span>City</span></label>
+        <div class="custom-select">
+            <select id="city" name="city_id" class="select">
+                <option value="">Select a country first</option>
+            </select>
+            <div class="custom-options"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    require(['jquery', 'weatherEvents'], function($, initWeatherEvents) {
+        initWeatherEvents();
+        $('#country').change(function() {
+            var countryId = $(this).val();
+            if (countryId) {
+                var cityDropdown = $('#city');
+                $.ajax({
+                    url: '/weatherforecast/index/index/getcities', 
+                    type: 'POST',
+                    data: {
+                        country_id: countryId
+                    },
+                    dataType: 'json',
+                    success: function(data) {
+                        cityDropdown.empty();
+                        if (data.error) {
+                            alert(data.error);
+                        }
+                        else if (data.length == 0) {
+                            cityDropdown.append('<option value="' + 0 + '">' + 'No city found in selected country.' + '</option>');
+                        }
+                        else {
+                            cityDropdown.append('<option value="">' + '--Select a city--' + '</option>');
+                            $.each(data, function(index, city) {
+                                cityDropdown.append('<option value="' + city.id + '" data-name="' + city.name + '" data-lat="' + city.latitude + '" data-lon="' + city.longitude + '" data-state_name="' + city.state_name + '" data-country_name="' + city.country_name + '">' + city.name + ' - ' + city.state_name + '</option>');
+                            });
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                        alert('Could not load cities. Please try again.');
+                    }
+                });
+            }
+        });
+
+        $('#city').change(function() {
+            var selectedOption = $(this).find('option:selected');
+            var selectedCity = selectedOption.data('name');
+            var lat = selectedOption.data('lat');
+            var lon = selectedOption.data('lon');
+            var state_name = selectedOption.data('state_name');
+            var country_name = selectedOption.data('country_name');
+            var weatherData = {
+                lat: lat,
+                lon: lon,
+                city: selectedCity,
+                state: state_name,
+                country: country_name
+            };
+            $(document).trigger('updateWeather', weatherData);
+        });
+    });
+</script>

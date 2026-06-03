@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+  <table name="uet_locations" resource="default" engine="innodb" comment="uet_locations">
+    <column xsi:type="int" name="id" nullable="false" comment="City ID"/>
+    <column xsi:type="varchar" name="name" nullable="false" length="255" comment="City Name"/>
+    <column xsi:type="varchar" name="state_name" nullable="false" length="255" comment="State Name"/>
+    <column xsi:type="varchar" name="country_code" nullable="false" length="255" comment="Country Code"/>
+    <column xsi:type="varchar" name="country_name" nullable="false" length="255" comment="Country Name"/>
+    <column xsi:type="float" name="latitude" nullable="false" comment="Latitude"/>
+    <column xsi:type="float" name="longitude" nullable="false" comment="Longitude"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="id"/>
+    </constraint>
+    <index referenceId="UET_LOCATIONS_COUNTRY_CODE" indexType="btree">
+      <column name="country_code"/>
+    </index>
+  </table>
+</schema>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+  <table name="uet_smtp_log" resource="default" engine="innodb" comment="uet_smtp_log">
+    <column xsi:type="varchar" name="id" nullable="false" length="255" comment="Log ID"/>
+    <column xsi:type="varchar" name="subject" nullable="false" length="255" comment="Email Subject"/>
+    <column xsi:type="text" name="body" nullable="false" comment="Email Body" disabled="true"/>
+    <column xsi:type="smallint" name="status" padding="6" unsigned="false" nullable="false" identity="false" comment="Status"/>
+    <column xsi:type="timestamp" name="date" on_update="false" nullable="true" comment="Date"/>
+    <column xsi:type="varchar" name="from" nullable="false" length="255" comment="Sender"/>
+    <column xsi:type="varchar" name="to" nullable="false" length="255" comment="Recipient"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column name="id"/>
+    </constraint>
+    <index referenceId="UET_SMTP_LOG_STATUS" indexType="btree">
+      <column name="status"/>
+    </index>
+  </table>
+</schema>

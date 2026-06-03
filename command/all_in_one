@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+command/start
+command/download
+command/install
+command/set_privilege
+command/start
+command/disable_2fa
+command/flush_cache
+command/reindex

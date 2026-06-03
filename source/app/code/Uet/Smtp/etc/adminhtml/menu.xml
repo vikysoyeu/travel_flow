@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Uet_Smtp::main_menu" title="SMTP" module="Uet_Smtp" sortOrder="20" resource="Uet_Smtp::main_menu"/>
+        <add id="Uet_Smtp::configuration" title="SMTP Configurations" module="Uet_Smtp" sortOrder="100" resource="Uet_Smtp::configuration" parent="Uet_Smtp::main_menu" action="adminhtml/system_config/edit/section/system/key/f04f44a663c3ca0a04d24bf5a6699431d0ecddb9603239c5e9088d526736f53c/"/>
+		<add id="Uet_Smtp::log" title="SMTP Email Logs" module="Uet_Smtp" sortOrder="10" resource="Uet_Smtp::log" parent="Uet_Smtp::main_menu" action="adminhtml/smtp/log"/>
+	</menu>
+</config>

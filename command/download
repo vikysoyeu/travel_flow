@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+command/exec rm -rf magento
+command/exec composer config -g http-basic.repo.magento.com 28453391a1d620f9db5aded5036a8d8e 438eb5f646bb072a8e2901a8b4d41683
+command/exec composer create-project --repository-url=https://repo.magento.com/ magento/project-community-edition=2.4.7-p2 magento
